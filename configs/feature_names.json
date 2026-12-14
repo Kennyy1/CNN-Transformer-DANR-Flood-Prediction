@@ -1,0 +1,16 @@
+[
+  "tempmax",
+  "tempmin",
+  "temp",
+  "humidity",
+  "precip",
+  "precipprob",
+  "precipcover",
+  "cloudcover",
+  "month_sin",
+  "month_cos",
+  "precip_lag_1",
+  "precip_lag_2",
+  "precip_3month_sum",
+  "precip_6month_sum"
+]

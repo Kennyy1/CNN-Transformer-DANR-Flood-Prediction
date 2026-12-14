@@ -1,0 +1,43 @@
+{
+  "experiment": "Feature-group sensitivity: removal of engineered rainfall-history features",
+  "reference_model": "CNN-Transformer-SKAN-inspired",
+  "reference_feature_count": 14,
+  "reference_parameters": 24481,
+  "sensitivity_feature_count": 10,
+  "sensitivity_parameters": 24097,
+  "removed_features": [
+    "precip_lag_1",
+    "precip_lag_2",
+    "precip_3month_sum",
+    "precip_6month_sum"
+  ],
+  "retained_features": [
+    "tempmax",
+    "tempmin",
+    "temp",
+    "humidity",
+    "precip",
+    "precipprob",
+    "precipcover",
+    "cloudcover",
+    "month_sin",
+    "month_cos"
+  ],
+  "n_sequences": 171,
+  "sequence_length": 6,
+  "flood_targets": 27,
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "evaluation_design": "Same frozen expanding chronological folds as the 14-feature reference model",
+  "scaling": "StandardScaler fitted on training-fold timesteps only",
+  "class_weight": "Balanced class weights calculated from training fold only",
+  "threshold_selection": "Validation F1; ties resolved by recall, precision, closeness to 0.5",
+  "test_usage": "Test fold evaluated only after validation threshold selection",
+  "batch_size": 16,
+  "max_epochs": 150,
+  "learning_rate": 0.001,
+  "shuffle": false
+}

@@ -1,0 +1,31 @@
+{
+  "stage": "Stage 6 Architecture Ablation",
+  "architectures": {
+    "CNN_only": {
+      "parameters": 5153
+    },
+    "CNN_Transformer": {
+      "parameters": 22241
+    },
+    "CNN_Transformer_SKAN_inspired_frozen_reference": {
+      "parameters": 24481
+    }
+  },
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "sequence_length": 6,
+  "n_features": 14,
+  "threshold_selection": "Validation F1; ties resolved by recall, precision, closeness to 0.5",
+  "threshold_grid": "0.10 to 0.90 in increments of 0.05",
+  "scaling": "StandardScaler fitted on training-fold timesteps only",
+  "class_weight": "Balanced weights calculated from training fold only",
+  "batch_size": 16,
+  "max_epochs": 150,
+  "shuffle": false,
+  "early_stopping_patience": 15,
+  "reduce_lr_patience": 7,
+  "learning_rate": 0.001
+}

@@ -1,0 +1,8 @@
+numpy==2.1.3
+pandas==2.2.3
+scikit-learn==1.6.1
+tensorflow==2.20.0
+# Observed Colab versions, not a tested environment lock.
+
+# Excel reader required by preprocessing; version not recovered.
+openpyxl

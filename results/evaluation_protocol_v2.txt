@@ -1,0 +1,61 @@
+Flood Prediction Journal - Version 2 Evaluation Protocol
+
+Prediction task:
+One-month-ahead binary flood prediction.
+
+Input formulation:
+Six consecutive monthly feature vectors ending at month t are used
+to predict the flood label for month t+1.
+
+Eligible dataset:
+171 chronological prediction sequences.
+27 flood targets.
+144 non-flood targets.
+Target period: October 2009 to December 2023.
+
+Evaluation design:
+Expanding-window chronological evaluation.
+
+Fold 1:
+Training history: eligible targets before January 2018
+Test period: January 2018 to December 2019
+Test observations: 24
+Test flood events: 4
+
+Fold 2:
+Training history: eligible targets before January 2020
+Test period: January 2020 to December 2021
+Test observations: 24
+Test flood events: 4
+
+Fold 3:
+Training history: eligible targets before January 2022
+Test period: January 2022 to December 2023
+Test observations: 24
+Test flood events: 3
+
+Rules:
+1. Temporal order must never be shuffled across train, validation and test.
+2. The scaler must be fitted using training data only.
+3. Validation data must precede the corresponding test period.
+4. Hyperparameter/model-selection decisions must not use test labels.
+5. Classification-threshold selection must use validation data only.
+6. Test data must remain untouched until final fold evaluation.
+7. Class weighting, if used, must be calculated from training labels only.
+8. Primary results will aggregate out-of-time predictions across the three folds.
+9. Fold-specific results will also be reported because the number of flood events is small.
+10. No SMOTE will be applied to validation or test data.
+
+Primary evaluation measures:
+Flood-class precision
+Flood-class recall
+Flood-class F1-score
+PR-AUC
+ROC-AUC
+Balanced accuracy
+Specificity
+Matthews correlation coefficient (MCC)
+Confusion matrix
+
+The evaluation protocol was defined before Version 2 model performance
+was examined.
